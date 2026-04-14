@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #display {
+            border: 2px solid black;
+            border-radius: 10px;
+        }
+           
+    </style>
+</head>
+<body>
+    <div id="display">
+    
+    </div>
+    <script> /*metodos asociados a los arrays en JS*/ /*forma clasica*/
+      let cursos = ["1eso","2eso","3eso","4eso"];
+      /*cursos.push ("1smr"); 
+      cursos.unshift("1bach");
+      cursos.sort();*/
+      cursos.reverse();
+      cursos.splice(2,1);
+      cursos=cursos.map(function(c){
+        return c+"Bosco"
+      })
+      alert(cursos.indexOf("1eso"));
+    
+      for (let curso of cursos ) { 
+        document.getElementById("display").innerHTML =  document.getElementById("display").innerHTML + 
+        "<br>" + curso;
+    }
+    
+    </script>
+    
+</body>
+</html>

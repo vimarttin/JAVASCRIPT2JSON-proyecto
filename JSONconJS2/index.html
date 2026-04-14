@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Cliente</h1>
+    <form action="">
+       <p><label for="">Nombre: <input type="text" name="nombre" id="nombre"> </label></p>
+       <p><label for="">Apellidos: <input type="text" name="apellidos" id="apellidos"> </label></p>
+       <p><label for="">Edad: <input type="number" name="edad" id="edad"> </label></p>
+       <p><label for="">Suscrito: <input type="checkbox" name="suscrito" id="suscrito"> </label></p> <!--era un booleano-->
+       <p><label for="">Calle: <input type="text" name="calle" id="calle"> </label></p> <!--era propiedad del objeto direccion-->
+       <p><label for="">Aficiones: <input type="text" name="aficiones" id="aficiones"> </label></p> <!--era un array-->
+    </form>
+    <script>
+        
+        fetch('miCliente.json')
+        .then(response => response.json()) 
+        .then(cliente => {
+            document.getElementById("nombre").value=cliente.nombre;
+            document.getElementById("apellidos").value=cliente.apellidos;
+            document.getElementById("edad").value=cliente.edad;
+            if (cliente.suscrito) { //por ser booleano
+                document.getElementById("suscrito").setAttribute("checked","checked");
+            }
+            document.getElementById("calle").value=cliente.direccion.calle;
+            for (i=0; i<cliente.aficiones.length; i++) { //por ser un array, para recorrerlo tengo que hacerlo mediante el indiice de los elementos del array
+                if (i == cliente.aficiones.length -1){ //para que no le añada la coma si es el ultimo numero
+                    document.getElementById("aficiones").value = document.getElementById("aficiones").value + cliente.aficiones[i]
+
+                } else {
+                    document.getElementById("aficiones").value = document.getElementById("aficiones").value + cliente.aficiones[i]+","}
+                }
+                
+            
+        });
+
+    </script>
+</body>
+</html>

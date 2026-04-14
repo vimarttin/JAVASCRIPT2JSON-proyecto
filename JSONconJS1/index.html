@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        /*let miCliente={ // los datos del objeto pueden estar en una BBDD que me lo puede enviar en un Json para que yo pueda acceder, escrito como un json
+         
+            nombre:"Pepe",
+            apellidos:"López Aguirre",
+            edad:56,
+            suscrito:true,
+            aficiones: ["leer","nadar","paddle"],
+            direccion: {
+                calle:"Norte",
+                numero:"23B",
+                poblacion:"Alcázar de San Juan"
+            }
+        }*/
+
+        //hago un fetch para recoger de donde esté el objeto, que está en otro sitio
+
+        fetch('miCliente.json') //este es el archivo que abre (en este caso no es remoto), lo lee
+        .then(response => response.json()) //el fetch se lo pasa al then,nos da un parametro response y le aplica el metodo json
+        .then(cliente => console.alert(cliente.nombre));//lo que devuelva se lo va a pasar al siguiente then que van a ser los datos como un objeto
+
+        alert (miCliente.direccion.calle);
+
+    </script>
+</body>
+</html>

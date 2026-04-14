@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        class Alumno { /*para crear una clase, primera en Mayusc*/ /*vamos a ver como crear objetos a partir de clases*/
+            constructor(nom,ape,edad,call,num,pobl) { /*creamos la funcion constructor y le pasamos unos parametros, se convertirán en atributos del objeto*/
+                this.nombre = nom;
+                this.apellidos = ape; /*this.apellidos va a tomar su valor de ape*/
+                this.edad = edad;
+                this.domicilio = {
+                    calle:call,
+                    numero:num,
+                    poblacion:pobl
+                }
+            }
+            saludar() {/*se pone la funcion debajo del constructor*/
+                alert("Hola me llamo " + this.nombre + " " + this.apellidos + 
+                    "Mi pueblo es " + this.domicilio.poblacion)
+            }
+        }
+        let pepe = new Alumno ("Pepe", "López", 23,"Norte",3,"Alcázar"); /*con esto ya he creao el objeto, no hace falta poner todo lo quebhabiamos puesto en carlos navarro x ejemplo*/ 
+        alert(pepe.nombre + " " + pepe.apellidos); /*con esto ya se puede acceder al objeto creado*/
+        let maria = new Alumno ("Pepa","López","22");
+        alert(pepa.nombre);
+
+        pepe.saludar();/*gracias a la funcion de arriba de saludar pues ya directamente me crea el alert definido*/
+        pepa.saludar();
+
+        /*para crear un objeto normal, sin clase*/
+        let alumno1 = { 
+            nombre: "Carlos",
+            apellidos: "Navarro",
+            edad:21,
+            domicilio: { /*objeto dentro de objeto*/
+                calle: "Norte",
+                numero: "22",
+                poblacion: "Alcázar"
+
+            },
+            saludar: function () { /*esto es un metodo, metodo saludar del objeto alumno1*/
+                alert("Hola me llamo " + this.nombre) /*this del b¡objeto se refiere al propio objeto*/
+            }
+        }
+        let alumno2 = {
+            nombre: "María",
+            apellidos: "Pérez",
+            edad:24,
+            domicilio: { /*objeto dentro de objeto*/
+                calle: "Mediodía",
+                numero: "26",
+                poblacion: "Villafranca de los caballeros"
+            },
+            saludar: function () {
+                alert("Hola me llamo " + this.nombre) /*en vez de hacer esto para cada (objeto) alaumno, hacemos una CLASE, son como plantillas para hacer objetos, si cambio algo en la clase cambia algo para toods los objetos */
+        }
+    }
+        alumno1.saludar(); /*importante pooner un paréntesis aqui*/
+        alumno2.saludar();
+
+        console.log(alumno1.domicilio.poblacion); /*no hace alert, lo manda x consola*/
+        alert(alumno2.nombre + " " + alumno2.apellidos); /*crea un alert con el nombre del segundo alumno + espacio + apellidos del segundo alumno*/
+
+    </script>
+</body>
+</html>
